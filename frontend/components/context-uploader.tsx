@@ -26,16 +26,15 @@ function genId() {
 const MAX_CONTEXT_CHARS = 15000
 
 export function ContextUploader({ onSubmit }: { onSubmit: (text: string) => void }) {
+  
   const [sources, setSources] = useState<Source[]>([])
   const [isDragging, setIsDragging] = useState(false)
   const [url, setUrl] = useState("")
   const [paste, setPaste] = useState("")
   const [loadingUrl, setLoadingUrl] = useState(false)
-
   const dropRef = useRef<HTMLDivElement | null>(null)
-
+  
   const totalChars = useMemo(() => sources.reduce((acc, s) => acc + s.text.length, 0), [sources])
-
   const addSource = (s: Source) => setSources((prev) => [s, ...prev])
   const removeSource = (id: string) => setSources((prev) => prev.filter((s) => s.id !== id))
   const clearAll = () => setSources([])
